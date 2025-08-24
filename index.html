@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RecruitPro — Clean Div-only HTML</title>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div id="topbar">
+    <h1>RecruitPage</h1>
+    <div id="nav">
+      <a href="#open-roles">Open Roles</a> |
+      <a href="#apply">Apply</a> |
+      <a href="#applicants">Applicants</a> |
+      <a href="#interviews">Interviews</a> |
+      <a href="#media">Media</a> |
+      <a href="#faq">FAQ</a> |
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <div id="intro">
+    <h2>Welcome</h2>
+    <p><strong>RecruitPro</strong> is a minimal job portal where candidates discover roles and apply via <code>mailto:</code> submission. Built with <mark>pure HTML</mark> — no CSS, no JavaScript.</p>
+    <hr>
+  </div>
+
+  <!-- OPEN ROLES -->
+  <div id="open-roles">
+    <h2>Open Roles</h2>
+
+    <div class="role">
+      <h3>Frontend Engineer</h3>
+      <p><strong>Location:</strong> Remote • <strong>Type:</strong> Full-time</p>
+      <p><em>Requirements:</em> HTML, modern JS frameworks, accessibility, testing.</p>
+      <p><a href="#apply">Apply now</a></p>
+    </div>
+
+    <div class="role">
+      <h3>Backend Engineer</h3>
+      <p><strong>Location:</strong> Bengaluru • <strong>Type:</strong> Full-time</p>
+      <p><em>Requirements:</em> APIs, databases, security, scaling.</p>
+      <p><a href="#apply">Apply now</a></p>
+    </div>
+
+    <div class="role">
+      <h3>Product Designer</h3>
+      <p><strong>Location:</strong> Hybrid • <strong>Type:</strong> Contract</p>
+      <p><em>Requirements:</em> Research, prototyping, design systems.</p>
+      <p><a href="#apply">Apply now</a></p>
+    </div>
+
+    <div id="role-advice">
+      <h4>How to choose a role</h4>
+      <blockquote cite="#">
+        “Pick the role where your <q>learning curve</q> is the steepest.”
+      </blockquote>
+    </div>
+    <hr>
+  </div>
+
+  <!-- APPLY FORM -->
+  <div id="apply">
+    <h2>Apply to a Role</h2>
+    <p>Fill the form and press <strong>Send Application</strong>. Your email client will open with details (plain text). Attach your resume manually in the email if needed.</p>
+
+    <form method="post" action="mailto:hr@example.com" enctype="text/plain">
+      <fieldset>
+        <legend>Personal Details</legend>
+        <label for="full-name">Full name</label>
+        <input id="full-name" name="Full Name" required placeholder="Your full name">
+
+        <label for="email">Email</label>
+        <input id="email" name="Email" type="email" required placeholder="you@example.com">
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="Phone" type="tel" placeholder="+91-XXXXXXXXXX">
+
+        <label for="loc">Current Location</label>
+        <input id="loc" name="Location" placeholder="City, Country">
+      </fieldset>
+
+      <fieldset>
+        <legend>Role & Experience</legend>
+        <label for="role">Applying for</label>
+        <input id="role" name="Role" list="roles-list" placeholder="Choose or type">
+        <datalist id="roles-list">
+          <option value="Frontend Engineer">
+          <option value="Backend Engineer">
+          <option value="Product Designer">
+        </datalist>
+
+        <label for="exp">Years of experience</label>
+        <input id="exp" name="Experience (years)" type="number" min="0" step="0.5" value="0">
+
+        <label for="portfolio">Portfolio URL (optional)</label>
+        <input id="portfolio" name="Portfolio URL" type="url" placeholder="https://...">
+
+        <label for="ctc">Expected CTC (₹)</label>
+        <input id="ctc" name="Expected CTC" type="number" min="0" step="1000" value="0">
+
+        <label for="relocate">Open to Relocate?</label>
+        <select id="relocate" name="Relocation">
+          <option>Yes</option>
+          <option>No</option>
+          <option>Maybe</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Skills Checklist</legend>
+        <label><input type="checkbox" name="Skill_HTML" value="Yes"> HTML</label><br>
+        <label><input type="checkbox" name="Skill_CSS" value="Yes"> CSS</label><br>
+        <label><input type="checkbox" name="Skill_JS" value="Yes"> JavaScript</label><br>
+        <label><input type="checkbox" name="Skill_React" value="Yes"> React</label><br>
+        <label><input type="checkbox" name="Skill_Node" value="Yes"> Node.js</label><br>
+        <label><input type="checkbox" name="Skill_SQL" value="Yes"> SQL</label>
+
+        <p>Proficiency (self-rating)</p>
+        <label for="prof">0 (Beginner) – 100 (Expert)</label>
+        <input id="prof" name="Proficiency" type="range" min="0" max="100" value="70">
+      </fieldset>
+
+      <fieldset>
+        <legend>Cover Letter</legend>
+        <label for="cover">Message to HR</label>
+        <textarea id="cover" name="Cover Letter" rows="6" placeholder="Write a brief cover letter..."></textarea>
+      </fieldset>
+
+      <p>
+        <button type="submit">Send Application</button>
+        <button type="reset">Reset</button>
+      </p>
+
+      <p><small>Note: File inputs aren't sent via mailto automatically. Attach your resume manually.</small></p>
+    </form>
+    <hr>
+  </div>
+
+  <!-- APPLICANTS -->
+  <div id="applicants">
+    <h2>Applicants (Sample Data)</h2>
+    <table border="1px" solid black>
+      <caption>Recent Applicants</caption>
+      <thead>
+        <tr>
+          <th>Name</th><th>Role</th><th>Experience</th><th>Portfolio</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Riya Sharma</td>
+          <td>Frontend Engineer</td>
+          <td>2</td>
+          <td><a href="https://example.com/riya">Link</a></td>
+          <td><mark>Shortlisted</mark></td>
+        </tr>
+        <tr>
+          <td>Arjun Verma</td>
+          <td>Backend Engineer</td>
+          <td>3.5</td>
+          <td><a href="https://example.com/arjun">Link</a></td>
+          <td>Under Review</td>
+        </tr>
+        <tr>
+          <td>Sana Iqbal</td>
+          <td>Product Designer</td>
+          <td>4</td>
+          <td><a href="https://example.com/sana">Link</a></td>
+          <td>Interviewed</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+  </div>
+
+  <!-- INTERVIEWS -->
+  <div id="interviews">
+    <h2>Interview Schedule</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Candidate</th><th>Role</th><th>Date</th><th>Mode</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Riya Sharma</td>
+          <td>Frontend Engineer</td>
+          <td>2025-09-02</td>
+          <td>Virtual</td>
+          <td>Coding + System Design</td>
+        </tr>
+        <tr>
+          <td>Arjun Verma</td>
+          <td>Backend Engineer</td>
+          <td>2025-09-05</td>
+          <td>Onsite</td>
+          <td>DB + API Security</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary>Interview tips for candidates</summary>
+      <ul>
+        <li>Prepare recent projects; be specific.</li>
+        <li>Communicate tradeoffs clearly.</li>
+        <li>Ask clarifying questions.</li>
+      </ul>
+    </details>
+    <hr>
+  </div>
+
+  <!-- MEDIA -->
+  <div id="media">
+    <h2>Company Media</h2>
+
+    <h3>Audio: About the Company</h3>
+    <audio controls>
+      <source src="" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
+
+    <h3>Video: Engineering Culture</h3>
+    <video controls width="480">
+      <source src="" type="video/mp4">
+      Your browser does not support video.
+    </video>
+
+    <h3>Office Map (sample)</h3>
+    <iframe srcdoc='<h4>Our Bengaluru Office</h4><p>Use your maps app for directions.</p>'></iframe>
+    <hr>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>How do I apply?</summary>
+      <p>Go to <a href="#apply">Apply</a>, fill the form, and press <strong>Send Application</strong>.</p>
+    </details>
+
+    <details>
+      <summary>Can I update my application?</summary>
+      <p>Yes. Re-submit the form and mention <em>Updated Application</em> in the cover letter.</p>
+    </details>
+
+    <details>
+      <summary>What formats do you accept for resumes?</summary>
+      <p>PDF preferred. Links to portfolio are welcome.</p>
+    </details>
+    <hr>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact">
+    <h2>Contact HR</h2>
+    <p>Email: <a href="mailto:hr@example.com">hr@example.com</a> • Careers: <a href="https://example.com/careers">example.com/careers</a></p>
+
+    <h3>Offer Letter Preview (Sample)</h3>
+    <iframe srcdoc='<h2>Offer of Employment</h2><p><strong>Candidate:</strong> John Doe</p><hr><p><strong>Position:</strong> Frontend Engineer</p><p><strong>Compensation:</strong> ₹12,00,000 per annum</p><p><strong>Start Date:</strong> 2025-09-16</p><p>Welcome to the team! Please respond to HR with acceptance.</p>'></iframe>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footer">
+    <p><small>RecruitPro • Div-only HTML demo • © 2025</small></p>
+  </div>
+
+</body>
+</html>
